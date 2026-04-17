@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="生活记录 — 日常随笔、照片与感悟">
+  <title>生活记录 — 我的空间</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 导航 -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">✦ 我的空间</a>
+      <button class="nav-toggle" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="life.html">生活记录</a></li>
+        <li><a href="research.html">科研工作</a></li>
+        <li><a href="about.html">关于</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 主内容 -->
+  <main class="main">
+    <div class="section-header" style="margin-top:0;">
+      <span class="icon life">🌿</span>
+      <h2>生活记录</h2>
+    </div>
+    <p style="color:var(--color-text-light);font-size:0.9rem;margin-bottom:24px;">日常随笔、照片和生活感悟。点击卡片阅读全文。</p>
+
+    <!-- 分类过滤 -->
+    <div class="category-filter">
+      <button class="filter-btn active" data-tag="all">全部</button>
+      <button class="filter-btn" data-tag="日常">日常</button>
+      <button class="filter-btn" data-tag="美食">美食</button>
+      <button class="filter-btn" data-tag="读书">读书</button>
+      <button class="filter-btn" data-tag="思考">思考</button>
+      <button class="filter-btn" data-tag="散步">散步</button>
+    </div>
+
+    <!-- 文章列表 -->
+    <div class="post-list" id="life-posts"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2026 我的空间 · 使用 GitHub Pages 托管</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderPostList('life-posts', 'life');
+
+      // 标签过滤
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const tag = btn.dataset.tag;
+          const container = document.getElementById('life-posts');
+          const posts = getAllPosts()
+            .filter(p => p.category === 'life')
+            .filter(p => tag === 'all' || (p.tags && p.tags.includes(tag)))
+            .sort((a, b) => new Date(b.date) - new Date(a.date));
+
+          if (posts.length === 0) {
+            container.innerHTML = '<div class="empty-state"><div class="icon">📝</div><p>该分类暂无文章</p></div>';
+            return;
+          }
+
+          container.innerHTML = posts.map(post => `
+            <div class="post-card" onclick="location.href='article.html?id=${post.id}'">
+              <div class="post-card-header">
+                <span class="post-card-category life">生活</span>
+                <span class="post-card-date">${post.date}</span>
+              </div>
+              <div class="post-card-title">${post.title}</div>
+              <div class="post-card-excerpt">${post.content.replace(/<[^>]*>/g, '').substring(0, 100)}...</div>
+              ${post.tags && post.tags.length ? `<div class="post-card-tags">${post.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>` : ''}
+            </div>
+          `).join('');
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="个人空间 — 记录生活与科研的每一天">
+  <title>我的空间</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 导航 -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">✦ 我的空间</a>
+      <button class="nav-toggle" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="life.html">生活记录</a></li>
+        <li><a href="research.html">科研工作</a></li>
+        <li><a href="about.html">关于</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 主内容 -->
+  <main class="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-avatar">✦</div>
+      <h1>探索 · 记录 · 成长</h1>
+      <p>一个记录日常随笔与科研工作的个人空间，坚持长期主义，让每一天都有迹可循。</p>
+    </section>
+
+    <!-- 生活记录 — 最新 3 篇 -->
+    <section>
+      <div class="section-header">
+        <span class="icon life">🌿</span>
+        <h2>生活记录</h2>
+        <a href="life.html" class="more-link">查看全部 →</a>
+      </div>
+      <div class="post-list" id="life-posts"></div>
+    </section>
+
+    <!-- 科研工作 — 最新 3 篇 -->
+    <section>
+      <div class="section-header">
+        <span class="icon research">🔬</span>
+        <h2>科研工作</h2>
+        <a href="research.html" class="more-link">查看全部 →</a>
+      </div>
+      <div class="post-list" id="research-posts"></div>
+    </section>
+
+    <!-- 照片墙 -->
+    <section>
+      <div class="section-header">
+        <span class="icon life">📷</span>
+        <h2>时光碎片</h2>
+      </div>
+      <div class="photo-grid">
+        <div class="photo-item" style="background: linear-gradient(135deg, #a8d8ea, #aa96da);">
+          <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.2rem;opacity:0.7;">🌸 春日</div>
+        </div>
+        <div class="photo-item" style="background: linear-gradient(135deg, #fbc2eb, #a6c1ee);">
+          <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.2rem;opacity:0.7;">📚 阅读</div>
+        </div>
+        <div class="photo-item" style="background: linear-gradient(135deg, #84fab0, #8fd3f4);">
+          <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.2rem;opacity:0.7;">🐱 日常</div>
+        </div>
+        <div class="photo-item" style="background: linear-gradient(135deg, #fccb90, #d57eeb);">
+          <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.2rem;opacity:0.7;">☀️ 日落</div>
+        </div>
+        <div class="photo-item" style="background: linear-gradient(135deg, #a1c4fd, #c2e9fb);">
+          <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.2rem;opacity:0.7;">🏞️ 旅行</div>
+        </div>
+        <div class="photo-item" style="background: linear-gradient(135deg, #f6d365, #fda085);">
+          <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.2rem;opacity:0.7;">🍜 美食</div>
+        </div>
+      </div>
+      <p style="text-align:center;color:var(--color-text-light);font-size:0.82rem;margin-top:12px;">照片区域 — 替换为实际图片即可</p>
+    </section>
+
+    <!-- 最近科研时间线 -->
+    <section>
+      <div class="section-header">
+        <span class="icon research">📋</span>
+        <h2>最近科研动态</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">2026-04-17</div>
+          <div class="timeline-title">MR Pipeline：铁死亡基因集与 eQTL 数据准备完成</div>
+          <div class="timeline-desc">GTEx eQTL 数据已下载，DKD GWAS 数据源确认。</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2026-04-10</div>
+          <div class="timeline-title">开始复现乳腺癌 scRNA-seq GPR183 筛选流程</div>
+          <div class="timeline-desc">SRA 数据下载中，使用 SRA Toolkit + Aspera Connect。</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2026-04-03</div>
+          <div class="timeline-title">个人博客网站搭建启动</div>
+          <div class="timeline-desc">决定用纯静态方案部署到 GitHub Pages。</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2026 我的空间 · 使用 GitHub Pages 托管</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', renderHome);</script>
+
+</body>
+</html>
